@@ -37,7 +37,7 @@ public class BekraftaBeslutSequenceTest extends AbstractRegelManuellTest
          String idtypTypId,
          String idtypVarde)
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockBekraftaBeslut.getWireMockServer().baseUrl(), handlaggningId);
       //
       // Verify GET handläggning requested
       //

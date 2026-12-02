@@ -24,7 +24,7 @@ public class BekraftaBeslutGetDataTest extends AbstractRegelManuellTest
    })
    void get_data_should_contain_handlaggning_id(String handlaggningId)
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockBekraftaBeslut.getWireMockServer().baseUrl(), handlaggningId);
       waitForRegelManuellReady(handlaggningId);
       var getDataResponse = sendGetBekraftaBeslut(handlaggningId);
       Assertions.assertEquals(handlaggningId, getDataResponse.getHandlaggningId().toString());
@@ -37,7 +37,7 @@ public class BekraftaBeslutGetDataTest extends AbstractRegelManuellTest
    })
    void get_data_should_contain_ersattningar(String handlaggningId)
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockBekraftaBeslut.getWireMockServer().baseUrl(), handlaggningId);
       waitForRegelManuellReady(handlaggningId);
       var getDataResponse = sendGetBekraftaBeslut(handlaggningId);
       Assertions.assertEquals(1, getDataResponse.getErsattning().size());
@@ -54,7 +54,7 @@ public class BekraftaBeslutGetDataTest extends AbstractRegelManuellTest
    })
    void get_data_should_contain_kund(String handlaggningId)
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockBekraftaBeslut.getWireMockServer().baseUrl(), handlaggningId);
       waitForRegelManuellReady(handlaggningId);
       var getDataResponse = sendGetBekraftaBeslut(handlaggningId);
       Assertions.assertEquals(BekraftaBeslutTestData.KUND_FORNAMN, getDataResponse.getKund().getFornamn());

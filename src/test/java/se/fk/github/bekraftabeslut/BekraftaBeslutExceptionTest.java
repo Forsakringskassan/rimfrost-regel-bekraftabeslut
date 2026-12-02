@@ -43,6 +43,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static se.fk.github.bekraftabeslut.BekraftaBeslutTestData.newPatchDataRequest;
@@ -140,8 +141,11 @@ public class BekraftaBeslutExceptionTest
    void handlaggning_read_exception_maps_to_regel_manuell_exception(HandlaggningException.ErrorType errorType)
          throws HandlaggningException
    {
-      when(handlaggningAdapter.readHandlaggning(any()))
+      when(handlaggningAdapter.readHandlaggning(eq(WireMockBekraftaBeslut.getWireMockServer().baseUrl()), any()))
             .thenThrow(new HandlaggningException(errorType, "test"));
+      var oulCorrelationData = Mockito.mock(OulCorrelationData.class);
+      when(oulCorrelationData.handlaggningInstanceBaseUrl()).thenReturn(WireMockBekraftaBeslut.getWireMockServer().baseUrl());
+      when(oulUppgiftService.getCorrelationData(any())).thenReturn(oulCorrelationData);
 
       var exception = assertThrows(RegelManuellException.class,
             () -> bekraftaBeslutService.done(UUID.randomUUID()));
@@ -155,8 +159,12 @@ public class BekraftaBeslutExceptionTest
          throws HandlaggningException, ReferensdataException
    {
       var handlaggning = handlaggningMock();
-      when(handlaggningAdapter.readHandlaggning(Mockito.any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(eq(WireMockBekraftaBeslut.getWireMockServer().baseUrl()), any()))
+            .thenReturn(handlaggning);
       when(referensdataAdapter.getYrkandestatusar()).thenThrow(new ReferensdataException(errorCode, "test"));
+      var oulCorrelationData = Mockito.mock(OulCorrelationData.class);
+      when(oulCorrelationData.handlaggningInstanceBaseUrl()).thenReturn(WireMockBekraftaBeslut.getWireMockServer().baseUrl());
+      when(oulUppgiftService.getCorrelationData(any())).thenReturn(oulCorrelationData);
 
       var exception = assertThrows(RegelManuellException.class,
             () -> bekraftaBeslutService.done(UUID.randomUUID()));
@@ -183,10 +191,12 @@ public class BekraftaBeslutExceptionTest
 
       var correlationData = mock(OulCorrelationData.class);
       when(correlationData.uppgift()).thenReturn(mock(Uppgift.class));
+      when(correlationData.handlaggningInstanceBaseUrl()).thenReturn(WireMockBekraftaBeslut.getWireMockServer().baseUrl());
 
-      when(handlaggningAdapter.readHandlaggning(Mockito.any())).thenReturn(updatedHandlaggning);
+      when(handlaggningAdapter.readHandlaggning(eq(WireMockBekraftaBeslut.getWireMockServer().baseUrl()), any()))
+            .thenReturn(updatedHandlaggning);
       when(referensdataAdapter.getYrkandestatusar()).thenReturn(createYrkandestatusar());
-      when(oulUppgiftService.getCorrelationData(Mockito.any())).thenReturn(correlationData);
+      when(oulUppgiftService.getCorrelationData(any())).thenReturn(correlationData);
 
       var exception = assertThrows(RegelManuellException.class,
             () -> bekraftaBeslutService.done(UUID.randomUUID()));
@@ -201,11 +211,14 @@ public class BekraftaBeslutExceptionTest
    {
       var correlationData = mock(OulCorrelationData.class);
       when(correlationData.uppgift()).thenReturn(mock(Uppgift.class));
+      when(correlationData.handlaggningInstanceBaseUrl()).thenReturn(WireMockBekraftaBeslut.getWireMockServer().baseUrl());
 
-      when(handlaggningAdapter.readHandlaggning(Mockito.any())).thenReturn(createHandlaggning());
-      when(handlaggningAdapter.updateHandlaggning(Mockito.any())).thenThrow(new HandlaggningException(errorType, "test"));
+      when(handlaggningAdapter.readHandlaggning(eq(WireMockBekraftaBeslut.getWireMockServer().baseUrl()), any()))
+            .thenReturn(createHandlaggning());
+      when(handlaggningAdapter.updateHandlaggning(eq(WireMockBekraftaBeslut.getWireMockServer().baseUrl()), any()))
+            .thenThrow(new HandlaggningException(errorType, "test"));
       when(referensdataAdapter.getYrkandestatusar()).thenReturn(createYrkandestatusar());
-      when(oulUppgiftService.getCorrelationData(Mockito.any())).thenReturn(correlationData);
+      when(oulUppgiftService.getCorrelationData(any())).thenReturn(correlationData);
 
       var exception = assertThrows(RegelManuellException.class,
             () -> bekraftaBeslutService.done(UUID.randomUUID()));
@@ -218,8 +231,6 @@ public class BekraftaBeslutExceptionTest
    void yrkandestatus_exception_maps_to_regel_manuell_exception(ReferensdataErrorCode errorCode)
          throws HandlaggningException, ReferensdataException
    {
-      var handlaggning = handlaggningMock();
-      when(handlaggningAdapter.readHandlaggning(Mockito.any())).thenReturn(handlaggning);
       when(referensdataAdapter.getYrkandestatusar()).thenThrow(new ReferensdataException(errorCode, "test"));
 
       var exception = assertThrows(RegelManuellException.class,
@@ -231,10 +242,8 @@ public class BekraftaBeslutExceptionTest
    @ParameterizedTest
    @EnumSource(value = ReferensdataErrorCode.class)
    void avslutstyp_exception_maps_to_regel_manuell_exception(ReferensdataErrorCode errorCode)
-         throws HandlaggningException, ReferensdataException
+         throws ReferensdataException
    {
-      var handlaggning = handlaggningMock();
-      when(handlaggningAdapter.readHandlaggning(Mockito.any())).thenReturn(handlaggning);
       when(referensdataAdapter.getAvslutstyper()).thenThrow(new ReferensdataException(errorCode, "test"));
 
       var exception = assertThrows(RegelManuellException.class,
@@ -246,10 +255,8 @@ public class BekraftaBeslutExceptionTest
    @ParameterizedTest
    @EnumSource(value = ReferensdataErrorCode.class)
    void beslutstyp_exception_maps_to_regel_manuell_exception(ReferensdataErrorCode errorCode)
-         throws HandlaggningException, ReferensdataException
+         throws ReferensdataException
    {
-      var handlaggning = handlaggningMock();
-      when(handlaggningAdapter.readHandlaggning(Mockito.any())).thenReturn(handlaggning);
       when(referensdataAdapter.getBeslutstyper()).thenThrow(new ReferensdataException(errorCode, "test"));
 
       var exception = assertThrows(RegelManuellException.class,
@@ -261,10 +268,8 @@ public class BekraftaBeslutExceptionTest
    @ParameterizedTest
    @EnumSource(value = ReferensdataErrorCode.class)
    void beslutsutfallstyp_exception_maps_to_regel_manuell_exception(ReferensdataErrorCode errorCode)
-         throws HandlaggningException, ReferensdataException
+         throws ReferensdataException
    {
-      var handlaggning = handlaggningMock();
-      when(handlaggningAdapter.readHandlaggning(Mockito.any())).thenReturn(handlaggning);
       when(referensdataAdapter.getBeslutsutfallstyper()).thenThrow(new ReferensdataException(errorCode, "test"));
 
       var exception = assertThrows(RegelManuellException.class,
@@ -278,7 +283,7 @@ public class BekraftaBeslutExceptionTest
    {
       var correlationData = mock(OulCorrelationData.class);
       when(correlationData.uppgift()).thenReturn(mock(Uppgift.class));
-      when(oulUppgiftService.getCorrelationData(Mockito.any())).thenReturn(correlationData);
+      when(oulUppgiftService.getCorrelationData(any())).thenReturn(correlationData);
 
       var exception = assertThrows(RegelManuellException.class,
             () -> bekraftaBeslutService.updateData(createHandlaggning(), newPatchDataRequest()));
@@ -310,8 +315,12 @@ public class BekraftaBeslutExceptionTest
    void faststallt_yrkandestatus_not_found_exception_maps_to_regel_manuell_exception(UUID handlaggningId, String expectedMsgRegex)
          throws ReferensdataException, HandlaggningException
    {
-      when(handlaggningAdapter.readHandlaggning(handlaggningId)).thenReturn(mock(Handlaggning.class));
+      when(handlaggningAdapter.readHandlaggning(WireMockBekraftaBeslut.getWireMockServer().baseUrl(), handlaggningId))
+            .thenReturn(mock(Handlaggning.class));
       when(referensdataAdapter.getYrkandestatusar()).thenReturn(List.of());
+      var oulCorrelationData = Mockito.mock(OulCorrelationData.class);
+      when(oulCorrelationData.handlaggningInstanceBaseUrl()).thenReturn(WireMockBekraftaBeslut.getWireMockServer().baseUrl());
+      when(oulUppgiftService.getCorrelationData(any())).thenReturn(oulCorrelationData);
 
       var exception = assertThrows(RegelManuellException.class,
             () -> bekraftaBeslutService.done(handlaggningId));
