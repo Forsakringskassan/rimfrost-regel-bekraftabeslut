@@ -2,6 +2,15 @@
 
 Changelog of rimfrost-regel-bekraftabeslut.
 
+## 1.3.0 (2026-12-02)
+
+### Features
+
+-  Bump dependencies ([a23a5](https://github.com/Forsakringskassan/rimfrost-regel-bekraftabeslut/commit/a23a52fd6447c7e) Lars Persson)  
+
+### Dependency updates
+
+- update dependency org.awaitility:awaitility to v4.4.0 ([32b89](https://github.com/Forsakringskassan/rimfrost-regel-bekraftabeslut/commit/32b893b29364dc2) renovate[bot])  
 ## 1.2.2 (2026-11-25)
 
 ### Bug Fixes
