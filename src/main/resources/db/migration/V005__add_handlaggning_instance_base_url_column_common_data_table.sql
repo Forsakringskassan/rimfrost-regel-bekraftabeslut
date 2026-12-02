@@ -1,0 +1,1 @@
+ALTER TABLE bekraftabeslut_common_data ADD COLUMN handlaggning_instance_base_url VARCHAR NOT NULL;

@@ -43,6 +43,7 @@ import se.fk.rimfrost.framework.regel.manuell.logic.RegelManuellServiceBase;
 import se.fk.rimfrost.framework.regel.manuell.logic.RegelManuellServiceInterface;
 import se.fk.rimfrost.framework.regel.manuell.logic.identity.UserIdentityHolder;
 import se.fk.rimfrost.framework.regel.oul.logic.OulUppgiftService;
+import se.fk.rimfrost.framework.regel.oul.logic.entity.OulCorrelationData;
 import se.fk.rimfrost.regel.bekraftabeslut.openapi.jaxrsspec.controllers.generatedsource.model.GetDataResponse;
 import se.fk.rimfrost.regel.bekraftabeslut.openapi.jaxrsspec.controllers.generatedsource.model.PatchDataRequest;
 
@@ -187,7 +188,15 @@ public class BekraftaBeslutService extends RegelManuellServiceBase
    @Override
    public void done(UUID handlaggningId)
    {
-      Handlaggning handlaggning = getHandlaggning(handlaggningId);
+      OulCorrelationData oulCorrelationData = oulUppgiftService.getCorrelationData(handlaggningId);
+
+      if (oulCorrelationData == null)
+      {
+         throw new RegelManuellException(Response.Status.INTERNAL_SERVER_ERROR,
+               "Could not read correlation data for handlaggningId: " + handlaggningId);
+      }
+
+      Handlaggning handlaggning = getHandlaggning(oulCorrelationData.handlaggningInstanceBaseUrl(), handlaggningId);
 
       Referensdata faststalltYrkandeStatus;
       try
@@ -231,7 +240,7 @@ public class BekraftaBeslutService extends RegelManuellServiceBase
             : Utfall.NEJ;
 
       logger.info("HandlaggningUpdate.yrkande version: {}", handlaggningUpdate.handlaggning().yrkande().version());
-      updateHandlaggning(handlaggningUpdate);
+      updateHandlaggning(oulCorrelationData.handlaggningInstanceBaseUrl(), handlaggningUpdate);
 
       sendRegelResponse(handlaggningId, utfall);
    }
@@ -453,11 +462,11 @@ public class BekraftaBeslutService extends RegelManuellServiceBase
       }
    }
 
-   private Handlaggning getHandlaggning(UUID handlaggningId)
+   private Handlaggning getHandlaggning(String handlaggningInstanceBaseUrl, UUID handlaggningId)
    {
       try
       {
-         return handlaggningAdapter.readHandlaggning(handlaggningId);
+         return handlaggningAdapter.readHandlaggning(handlaggningInstanceBaseUrl, handlaggningId);
       }
       catch (HandlaggningException e)
       {
@@ -480,11 +489,11 @@ public class BekraftaBeslutService extends RegelManuellServiceBase
       }
    }
 
-   private void updateHandlaggning(HandlaggningUpdate handlaggningUpdate)
+   private void updateHandlaggning(String handlaggningInstanceBaseUrl, HandlaggningUpdate handlaggningUpdate)
    {
       try
       {
-         handlaggningAdapter.updateHandlaggning(handlaggningUpdate);
+         handlaggningAdapter.updateHandlaggning(handlaggningInstanceBaseUrl, handlaggningUpdate);
       }
       catch (HandlaggningException e)
       {
