@@ -10,6 +10,6 @@ jobs:
       PACKAGES_RW_TOKEN: ${{ secrets.PACKAGES_RW_TOKEN }}
 
   validate-config:
-    uses: Forsakringskassan/rimfrost-framework-regel/.github/workflows/validate-config.yaml@e033716516ba071faf93ec5c7129aff85c963ff1 # 1.7.1
+    uses: Forsakringskassan/rimfrost-framework-regel/.github/workflows/validate-config.yaml@a17a634eb56e9b03a0cac57263bc04e15f1bae08 # 1.7.2
     with:
       framework-ref: '1.2.3'
