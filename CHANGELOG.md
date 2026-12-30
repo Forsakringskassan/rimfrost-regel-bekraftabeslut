@@ -2,6 +2,26 @@
 
 Changelog of rimfrost-regel-bekraftabeslut.
 
+## 1.4.0 (2026-12-29)
+
+### Features
+
+-  lägg till dep-check workflow för interna beroenden ([a52cb](https://github.com/Forsakringskassan/rimfrost-regel-bekraftabeslut/commit/a52cbc07f59638b) Ulf Slunga)  
+-  lägg till dep-check workflow för interna beroenden ([48f57](https://github.com/Forsakringskassan/rimfrost-regel-bekraftabeslut/commit/48f57c6fdb84194) Ulf Slunga)  
+
+### Bug Fixes
+
+-  **deps**  update dependency se.fk.rimfrost.adapter.referensdata:rimfrost-adapter-referensdata to v1.1.6 (#73) ([e6f7c](https://github.com/Forsakringskassan/rimfrost-regel-bekraftabeslut/commit/e6f7ccd81c2270b) renovate[bot])  
+-  **deps**  update dependency se.fk.rimfrost.adapter.folkbokford:rimfrost-adapter-folkbokford to v1.1.9 ([14f34](https://github.com/Forsakringskassan/rimfrost-regel-bekraftabeslut/commit/14f349e8b25dc5a) renovate[bot])  
+
+### Dependency updates
+
+- update dependency org.awaitility:awaitility to v4.4.1 ([baa9d](https://github.com/Forsakringskassan/rimfrost-regel-bekraftabeslut/commit/baa9d8dc9c14ab6) renovate[bot])  
+- update dependency org.wiremock:wiremock to v3.13.3 ([17df1](https://github.com/Forsakringskassan/rimfrost-regel-bekraftabeslut/commit/17df198937b56f0) renovate[bot])  
+- update forsakringskassan/.github digest to 28e041c ([42a67](https://github.com/Forsakringskassan/rimfrost-regel-bekraftabeslut/commit/42a67c53b343360) renovate[bot])  
+- update forsakringskassan/rimfrost-framework-regel action to v1.7.2 ([213e4](https://github.com/Forsakringskassan/rimfrost-regel-bekraftabeslut/commit/213e436689c0b02) renovate[bot])  
+- update forsakringskassan/rimfrost-framework-regel action to v1.7.1 ([53ae0](https://github.com/Forsakringskassan/rimfrost-regel-bekraftabeslut/commit/53ae097af4e204f) renovate[bot])  
+- update forsakringskassan/rimfrost-framework-regel action to v1.7.0 ([b9338](https://github.com/Forsakringskassan/rimfrost-regel-bekraftabeslut/commit/b9338d66065139e) renovate[bot])  
 ## 1.3.0 (2026-12-02)
 
 ### Features
